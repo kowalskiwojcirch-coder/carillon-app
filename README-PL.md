@@ -15,3 +15,17 @@ Po puszczeniu klawisza dźwięk próbki wybrzmiewa do naturalnego końca; puszcz
 
 ## Budowanie
 `npm install`, `npm run tauri:build`
+
+
+## Discord Rich Presence (C++)
+
+Projekt zawiera natywny most C++ oparty na oficjalnym Discord Social SDK (`src-tauri/cpp/discord_presence.cpp`). W Ustawieniach kliknij „Połącz Discord”. Application ID `1503790559805046967` jest już wpisane na stałe. Kod ustawia: Playing, „Wirtualny Carillon”, „Wersja 1.1” oraz aktualny czas rozpoczęcia.
+
+**Ważne — wymagane przygotowanie SDK:** Discord nie dostarcza `discordpp.h` ani bibliotek DLL przez npm. Zaloguj się do [Discord Developer Portal](https://discord.com/developers/applications), utwórz aplikację, otwórz sekcję Discord Social SDK i pobierz oficjalny pakiet C++. Wypakuj jego zawartość do `src-tauri/discord_social_sdk/`, tak aby istniały dokładnie:
+- `include/discordpp.h` i `include/cdiscord.h`
+- `lib/release/discord_partner_sdk.lib`
+- `bin/release/discord_partner_sdk.dll`
+
+Następnie przebuduj aplikację. Bez tych plików Carillon nadal się buduje, ale przycisk Discord poinformuje, że SDK nie jest zainstalowany. Nie commituj SDK do publicznego GitHuba, jeśli naruszałoby to warunki dystrybucji Discord. Zgodnie z dokumentacją DLL `discord_partner_sdk.dll` musi być dostępna obok pliku wykonywalnego aplikacji. Skopiuj ją do katalogu wynikowego i dołącz do instalatora zgodnie z zasadami pakietowania Tauri.
+
+Dokumentacja: [Discord Social SDK — C++](https://github.com/discord/discord-api-docs/blob/main/developers/discord-social-sdk/getting-started/using-c%2B%2B.mdx) oraz [Rich Presence](https://discord.com/developers/docs/social-sdk/classdiscordpp_1_1Client.html).

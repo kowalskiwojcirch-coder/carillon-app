@@ -1,0 +1,1 @@
+Wypakuj tutaj oficjalne Discord Social SDK pobrane z Discord Developer Portal. Oczekiwana struktura: include/discordpp.h, lib/release/discord_partner_sdk.lib, bin/release/discord_partner_sdk.dll. Nie umieszczaj SDK w publicznym repozytorium, jeśli warunki Discord tego zabraniają.
