@@ -1,5 +1,5 @@
 
-ame: Build Carillon for Windows
+name: Build Carillon for Windows
 on:
   workflow_dispatch:
   push:
